@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: blockchain-document-timestamp
+
+blockchain:
+  node-url: http://localhost:8545
+  private-key: "0x4f3edf983ac636a65a842ce7c78d9aa706d3b113bce9c46f30d7d21715b23b1d"
+  contract-address: "0xe78a0f7e598cc8b0bb87894b0f60dd2a88d6a8ab"
+  gas-limit: 300000
+  gas-price: 20000000000
+
+server:
+  port: 8080

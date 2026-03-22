@@ -1,0 +1,19 @@
+services:
+  ganache:
+    image: trufflesuite/ganache:latest
+    container_name: ganache
+    ports:
+      - "8545:8545"
+    command: >
+      --deterministic
+      --accounts 10
+      --networkId 1337
+      --gasLimit 12000000
+      --gasPrice 20000000000
+      --hardfork shanghai
+      --verbose
+    volumes:
+      - ganache_data:/app/db
+
+volumes:
+  ganache_data:

@@ -1,0 +1,16 @@
+{
+  "language": "Solidity",
+  "sources": {
+    "FileTimestamp.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract FileTimestamp {\n\n    struct Record {\n        bytes32 fileHash;\n        address signer;\n        uint256 timestamp;\n        string fileName;\n    }\n\n    mapping(bytes32 => Record) private records;\n\n    event FileSigned(\n        bytes32 indexed fileHash,\n        address indexed signer,\n        uint256 timestamp,\n        string fileName\n    );\n\n    function signFile(bytes32 fileHash, string calldata fileName) external {\n        require(records[fileHash].timestamp == 0, \"File already signed\");\n\n        records[fileHash] = Record({\n            fileHash: fileHash,\n            signer: msg.sender,\n            timestamp: block.timestamp,\n            fileName: fileName\n        });\n\n        emit FileSigned(fileHash, msg.sender, block.timestamp, fileName);\n    }\n\n    function verifyFile(bytes32 fileHash) external view returns (\n        bool exists,\n        address signer,\n        uint256 timestamp,\n        string memory fileName\n    ) {\n        Record memory r = records[fileHash];\n        if (r.timestamp == 0) {\n            return (false, address(0), 0, \"\");\n        }\n        return (true, r.signer, r.timestamp, r.fileName);\n    }\n}"
+    }
+  },
+  "settings": {
+    "evmVersion": "shanghai",
+    "outputSelection": {
+      "*": {
+        "*": ["evm.bytecode", "abi"]
+      }
+    }
+  }
+}
